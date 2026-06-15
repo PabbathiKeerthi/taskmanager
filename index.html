@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">Task Manager</h1>
+
+    <div class="alert alert-info">
+        New User? Please create an account first using
+        the Register button.
+        <br><br>
+        Email and Password are mandatory.
+    </div>
+
+    <input
+        type="email"
+        id="email"
+        class="form-control mb-2"
+        placeholder="Enter Email">
+
+    <input
+        type="password"
+        id="password"
+        class="form-control mb-2"
+        placeholder="Enter Password">
+
+    <button
+        class="btn btn-success"
+        onclick="registerUser()">
+        Register
+    </button>
+
+    <button
+        class="btn btn-primary"
+        onclick="loginUser()">
+        Login
+    </button>
+
+</div>
+
+<script>
+
+function registerUser() {
+
+    let email =
+    document.getElementById("email").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(email === "") {
+
+        alert("Email is mandatory. Please enter your email.");
+        return;
+    }
+
+    if(password === "") {
+
+        alert("Password is mandatory. Please enter your password.");
+        return;
+    }
+
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+
+    alert("Account created successfully. Now Login.");
+}
+
+function loginUser() {
+
+    let email =
+    document.getElementById("email").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    if(email === "") {
+
+        alert("Please enter your email.");
+        return;
+    }
+
+    if(password === "") {
+
+        alert("Please enter your password.");
+        return;
+    }
+
+    let savedEmail =
+    localStorage.getItem("email");
+
+    let savedPassword =
+    localStorage.getItem("password");
+
+    if(savedEmail === null) {
+
+        alert(
+        "No account found. Please register first."
+        );
+        return;
+    }
+
+    if(
+        email === savedEmail &&
+        password === savedPassword
+    ) {
+
+        alert("Login Successful");
+
+        window.location.href =
+        "dashboard.html";
+
+    } else {
+
+        alert(
+        "Invalid Email or Password"
+        );
+    }
+}
+
+</script>
+
+</body>
+</html>
